@@ -99,4 +99,4 @@ Quick Jump samples the folders currently displayed in open Finder windows in the
 
 ## Clipboard Converter
 
-Choose **Clipboard Converter…** below **Clean Memory** in the menu bar. Paste or type Markdown, HTML, Slack, or plain text on the left, choose an output format on the right, and copy the result to another application with `⌘V`. Rich text copying includes both HTML and plain text. All conversion runs offline without saving input. Slack supports common emphasis, strikethrough, and links; mathematical typesetting is not included.
+Choose **Clipboard Converter…** in the menu bar. Paste or type Markdown, HTML, Slack, or plain text on the left, choose an output format on the right, and copy the result to another application with `⌘V`. Rich text copying includes both HTML and plain text. All conversion runs offline without saving input. Slack supports common emphasis, strikethrough, and links; mathematical typesetting is not included.
