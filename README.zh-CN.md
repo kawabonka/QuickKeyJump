@@ -71,6 +71,7 @@ open Build/QuickKeyJump.app
 - 自定义每个操作的全局快捷键（点击录制按钮）
 - 点击操作图标直接在设置里试用
 - **默认输入法**：选择系统已启用的输入法并开启自动恢复，每次切换 App 后恢复默认；当前 App 内仍可手动切换。首次使用默认关闭。
+- **反转鼠标滚轮方向**：默认关闭。仅反转外接鼠标的离散滚轮方向，触控板和妙控鼠标不受影响，无需更改系统「自然滚动」设置（参考自 [moonbai-studio/tungsten-edge](https://github.com/moonbai-studio/tungsten-edge)）。
 - **诊断日志**：可选开启，复现跳转问题后通过“打开日志文件夹…”取得 `.log` 文件，默认关闭。日志位于 `~/Library/Logs/QuickKeyJump/`，仅保存在本机。
 - **开机自启**开关
 - **辅助功能权限**直达按钮
@@ -88,6 +89,7 @@ open Build/QuickKeyJump.app
 ## 致谢
 
 - [kawabonka/QuickKeyJump](https://github.com/kawabonka/QuickKeyJump)
+- [moonbai-studio/tungsten-edge](https://github.com/moonbai-studio/tungsten-edge)（反转鼠标滚轮方向）
 - [sindresorhus/KeyboardShortcuts](https://github.com/sindresorhus/KeyboardShortcuts) (MIT)
 - [rxhanson/Rectangle](https://github.com/rxhanson/Rectangle)
 

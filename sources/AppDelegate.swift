@@ -27,6 +27,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         registerAllShortcuts()
         _ = DiagnosticLogger.shared
         InputSourceManager.shared.start()
+        ScrollReverserManager.shared.start()
         LaunchManager.syncWithPreference()
         NotificationCenter.default.addObserver(
             forName: UserDefaults.didChangeNotification, object: nil, queue: .main
@@ -42,6 +43,10 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak self] in
             self?.checkAccessibilityPermission()
         }
+    }
+
+    func applicationWillTerminate(_ notification: Notification) {
+        ScrollReverserManager.shared.stop()
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
@@ -346,6 +351,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     @objc private func quitApplication() {
+        ScrollReverserManager.shared.stop()
         caffeinateProcess?.terminate()
         NSApplication.shared.terminate(self)
     }

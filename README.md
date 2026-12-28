@@ -59,6 +59,8 @@ open Build/QuickKeyJump.app
 
 - Customize each action's global shortcut (click to record)
 - Click the action icon to test it directly from settings
+- **Default input source**: Choose an enabled input source and turn on **Restore Default Input Source**.
+- **Reverse Mouse Scroll Wheel Direction**: Off by default. Only reverses discrete mouse wheel scrolling while leaving trackpads and Magic Mouse untouched (adapted from [moonbai-studio/tungsten-edge](https://github.com/moonbai-studio/tungsten-edge)).
 - **Launch at Login** toggle
 - **Accessibility** permission shortcut
 - **中文 / English** language switcher
@@ -75,6 +77,7 @@ open Build/QuickKeyJump.app
 ## Credits
 
 - [kawabonka/QuickKeyJump](https://github.com/kawabonka/QuickKeyJump)
+- [moonbai-studio/tungsten-edge](https://github.com/moonbai-studio/tungsten-edge) (mouse scroll wheel reversal)
 - [sindresorhus/KeyboardShortcuts](https://github.com/sindresorhus/KeyboardShortcuts) (MIT)
 - [rxhanson/Rectangle](https://github.com/rxhanson/Rectangle)
 

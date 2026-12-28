@@ -13,6 +13,7 @@ struct SettingsView: View {
     @ViewState private var autoLaunch = LaunchManager.isEnabled
     @ObservedObject private var diagnostics = DiagnosticLogger.shared
     @ObservedObject private var inputSources = InputSourceManager.shared
+    @ObservedObject private var scrollReverser = ScrollReverserManager.shared
     @ObservedObject private var ignoreList = IgnoreListManager.shared
 
     var body: some View {
@@ -68,6 +69,8 @@ struct SettingsView: View {
                 }
                 Divider().padding(.vertical, 6)
                 inputSourceSettingsView
+                Divider().padding(.vertical, 6)
+                scrollReverserSettingsView
                 Divider().padding(.vertical, 6)
                 ignoreListView
                 Divider().padding(.vertical, 6)
@@ -127,6 +130,25 @@ struct SettingsView: View {
         }
         .padding(.horizontal, 20).padding(.vertical, 8)
         .onAppear { inputSources.refreshSources() }
+    }
+
+    private var scrollReverserSettingsView: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Toggle(L("反转鼠标滚轮方向", "Reverse Mouse Scroll Wheel Direction"), isOn: $scrollReverser.isEnabled)
+                .font(.system(size: 13, weight: .semibold))
+                .toggleStyle(.switch)
+                .controlSize(.small)
+            Text(L("仅反转外接鼠标的离散滚轮方向，触控板和妙控鼠标不受影响。开启后需要「辅助功能」权限，无需修改系统自然滚动设置。", "Only reverses discrete mouse wheel scrolling; trackpads and Magic Mouse are untouched. Requires Accessibility permission without changing system Natural Scrolling."))
+                .font(.system(size: 11)).foregroundColor(.secondary)
+            if scrollReverser.isEnabled && scrollReverser.tapFailed {
+                Text(L("未能启用滚轮反转，请检查是否已授予「辅助功能」权限后重新开关。", "Could not enable scroll reversal. Check Accessibility permission, then toggle off and on again."))
+                    .font(.system(size: 11)).foregroundColor(.orange)
+            } else if scrollReverser.isEnabled && scrollReverser.tapFused {
+                Text(L("滚轮监听因系统频繁中断已自动暂停，请重新开关以恢复。", "Scroll listener paused after repeated system interruptions. Toggle off and on to resume."))
+                    .font(.system(size: 11)).foregroundColor(.orange)
+            }
+        }
+        .padding(.horizontal, 20).padding(.vertical, 8)
     }
 
     /// 忽视清单栏目：清单内的目录及其子目录不出现在快速跳转候选里
